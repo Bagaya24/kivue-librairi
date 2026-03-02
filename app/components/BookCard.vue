@@ -1,51 +1,64 @@
 <template>
-    <div class="flex flex-col gap-2">
-        <div 
-          class="rounded-lg shadow-xl w-56 h-80 bg-cover bg-center overflow-hidden hover:shadow-2xl transition-all duration-300" 
-          :style="{ backgroundImage: `url(${imgPath})` }"
-        />
-        <div class="flex flex-col gap-0.5 mt-1">
-          <p class="text-gray-800 font-semibold text-lg line-clamp-1">
-              {{ title }}
-          </p>
-          <p class="text-gray-500 text-sm font-rotobo">
-              {{ autor }}
-          </p>
-          <div class="flex flex-row items-center gap-1 mt-0.5">
-            <div class="flex flex-row text-xs">
-              <span v-for="n in range(rating)" :key="n">⭐</span>
-            </div>
-          </div>
-          <p class="text-blue-900 font-bold font-rotobo text-xl mt-1">
-              {{ price }}
-          </p>
-        </div>
-    </div>
-</template>
+  <NuxtLink class="book-card-link" to="/">
+    <div class="book-card" @mouseenter="onEnter" @mouseleave="onLeave" @mousemove="onMove" ref="card">
+      <!-- Book cover with 3D tilt -->
+      <div class="book-cover" ref="cover">
+        <div class="book-cover-img" :style="{ backgroundImage: `url(${imgPath})` }"></div>
+        <div class="book-cover-shine" ref="shine"></div>
+        <div class="book-spine"></div>
+      </div>
 
+      <!-- Info -->
+      <div class="book-info">
+        <p class="book-title">{{ title }}</p>
+        <p class="book-author">{{ autor }}</p>
+        <div class="book-rating">
+          <span v-for="n in 5" :key="n" class="star" :class="{ filled: n <= rating }">★</span>
+        </div>
+        <p class="book-price">{{ price }}</p>
+      </div>
+    </div>
+  </NuxtLink>
+</template>
 
 <script setup lang="ts">
 interface Props {
-    title:string;
-    autor:string;
-    rating: number;
-    price: string;
-    imgPath: string;
+  title: string;
+  autor: string;
+  rating: number;
+  price: string;
+  imgPath: string;
 }
-const props = defineProps<Props>();
 
-function range(start: number, stop?: number, step: number = 1): number[] {
-  // If only one argument is provided, it is treated as 'stop' and 'start' becomes 0
-  if (stop === undefined) {
-    stop = start;
-    start = 0;
-  }
+defineProps<Props>();
 
-  // Calculate the length of the array
-  const length = (stop - start) / step;
+const card = ref<HTMLElement | null>(null);
+const cover = ref<HTMLElement | null>(null);
+const shine = ref<HTMLElement | null>(null);
 
-  // Use Array.from to create the array with the desired sequence
-  const result = Array.from({ length: length }, (_, i) => start + (i * step));
-  return result;
+function onMove(e: MouseEvent) {
+  if (!cover.value || !shine.value || !card.value) return;
+  const rect = card.value.getBoundingClientRect();
+  const x = e.clientX - rect.left;
+  const y = e.clientY - rect.top;
+  const centerX = rect.width / 2;
+  const centerY = rect.height / 2;
+  const rotateX = ((y - centerY) / centerY) * -8;
+  const rotateY = ((x - centerX) / centerX) * 8;
+
+  cover.value.style.transform = `perspective(600px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.03, 1.03, 1.03)`;
+  shine.value.style.background = `radial-gradient(circle at ${x}px ${y}px, rgba(255,255,255,0.25) 0%, transparent 60%)`;
+}
+
+function onEnter() {
+  if (!cover.value) return;
+  cover.value.style.transition = 'transform 0.15s ease-out';
+}
+
+function onLeave() {
+  if (!cover.value || !shine.value) return;
+  cover.value.style.transition = 'transform 0.5s ease-out';
+  cover.value.style.transform = 'perspective(600px) rotateX(0) rotateY(0) scale3d(1,1,1)';
+  shine.value.style.background = 'transparent';
 }
 </script>
