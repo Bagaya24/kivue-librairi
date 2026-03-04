@@ -48,58 +48,7 @@ import BookCard from "../BookCard.vue";
 
 gsap.registerPlugin(ScrollTrigger);
 
-interface Livre {
-  title: string;
-  autor: string;
-  rating: number;
-  price: string;
-  imgPath: string;
-}
 
-const livres = ref<Livre[]>([
-  {
-    title: "Le petit prince",
-    autor: "Antoine de Saint-Exupéry",
-    rating: 4,
-    price: "20.0$",
-    imgPath: "/livre_petit_prince.jpg",
-  },
-  {
-    title: "Harry Potter",
-    autor: "J.K. Rowling",
-    rating: 4,
-    price: "70.0$",
-    imgPath: "/livre_harry.jpg",
-  },
-  {
-    title: "I'm Not Your Negro",
-    autor: "James Baldwin",
-    rating: 3,
-    price: "15.0$",
-    imgPath: "/livre_negro.jpg",
-  },
-  {
-    title: "Le Petit Robert",
-    autor: "Robert",
-    rating: 5,
-    price: "30.0$",
-    imgPath: "/livre_robert.jpg",
-  },
-  {
-    title: "Milk and Honey",
-    autor: "Rupi Kaur",
-    rating: 4,
-    price: "25.0$",
-    imgPath: "/livre_milk.jpg",
-  },
-  {
-    title: "Milk and Honey",
-    autor: "Rupi Kaur",
-    rating: 4,
-    price: "25.0$",
-    imgPath: "/livre_milk.jpg",
-  },
-]);
 
 const section = ref<HTMLElement | null>(null);
 const header = ref<HTMLElement | null>(null);

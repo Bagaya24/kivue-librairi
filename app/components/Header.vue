@@ -1,6 +1,6 @@
 <template>
     <nav class="flex fixed justify-between items-center md:p-4 p-1 bg-blue-50 shadow-2xl lg:gap-32 z-10 w-full">
-        <NuxtLink class="flex flex-col">
+        <NuxtLink class="flex flex-col" to="/">
             <span class="md:text-2xl text-lg font-bold text-blue-500">
                 Kivu
             </span>
@@ -16,7 +16,7 @@
             </Input>
         </form>
 
-        <Button to="/" title="Connexion"/>
+        <Button to="/" title="Connexion" />
 
     </nav>
 </template>

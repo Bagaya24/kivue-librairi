@@ -7,39 +7,28 @@
 
     <div class="relative flex items-center group">
       <!-- Icon/Logo Slot -->
-      <div v-if="$slots.icon" class="absolute left-3 flex items-center pointer-events-none text-gray-400 group-focus-within:text-blue-500 transition-colors">
+      <div v-if="$slots.icon"
+        class="absolute left-3 flex items-center pointer-events-none text-gray-400 group-focus-within:text-blue-500 transition-colors">
         <slot name="icon"></slot>
       </div>
 
       <!-- Input Field -->
       <template v-if="multiline">
-        <textarea
-          :id="uuid"
-          :value="modelValue"
-          :placeholder="placeholder"
-          :rows="rows"
-          @input="onInput"
+        <textarea :id="uuid" :value="modelValue" :placeholder="placeholder" :rows="rows" @input="onInput"
           class="w-full md:pr-4 pr-2 md:py-3 py-1 bg-white border rounded-xl outline-none focus:ring-2 focus:ring-blue-100 focus:border-blue-500 transition-all duration-200 placeholder:text-gray-400"
           :class="[
             $slots.icon ? 'pl-10' : 'md:pl-4 pl-2',
             error ? 'border-red-600' : 'border-gray-200'
-          ]"
-        ></textarea>
+          ]"></textarea>
       </template>
 
       <template v-else>
-        <input
-          :id="uuid"
-          :type="type"
-          :value="modelValue"
-          :placeholder="placeholder"
-          @input="onInput"
-          class="w-full md:pr-4 pr-2 md:py-3 py-1 bg-white border rounded-xl outline-none focus:ring-2 focus:ring-blue-100 focus:border-blue-500 transition-all duration-200 placeholder:text-gray-400"
+        <input :id="uuid" :type="type" :value="modelValue" :placeholder="placeholder" @input="onInput"
+          class="w-full md:pr-4 pr-2 md:py-3 py-1 bg-white border rounded-xl outline-none focus:ring-2 focus:ring-blue-100 focus:border-blue-500 transition-all duration-200 placeholder:text-gray-400 text-gray-600"
           :class="[
             $slots.icon ? 'pl-10' : 'md:pl-4 pl-2',
             error ? 'border-red-600' : 'border-gray-200'
-          ]"
-        />
+          ]" />
       </template>
     </div>
 
@@ -61,7 +50,7 @@ interface Props {
   type?: 'text' | 'email' | 'password' | 'tel' | 'number';
   multiline?: boolean;
   rows?: number | string;
-  error?:string | null;
+  error?: string | null;
 }
 
 const props = withDefaults(defineProps<Props>(), {
@@ -71,7 +60,7 @@ const props = withDefaults(defineProps<Props>(), {
   type: 'text',
   multiline: false,
   rows: 4,
-  error:''
+  error: ''
 });
 
 const emit = defineEmits(['update:modelValue']);
@@ -92,6 +81,7 @@ input::-webkit-inner-spin-button {
   -webkit-appearance: none;
   margin: 0;
 }
+
 input[type=number] {
   -moz-appearance: textfield;
 }

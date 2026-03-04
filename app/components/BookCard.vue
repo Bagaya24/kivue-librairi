@@ -1,5 +1,5 @@
 <template>
-  <NuxtLink class="book-card-link" to="/">
+  <NuxtLink class="book-card-link" :to="`/book/${title.replace(/\s+/g, '-')}`">
     <div class="book-card" @mouseenter="onEnter" @mouseleave="onLeave" @mousemove="onMove" ref="card">
       <!-- Book cover with 3D tilt -->
       <div class="book-cover" ref="cover">
